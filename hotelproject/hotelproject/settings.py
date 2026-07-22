@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-9f$m*0^3vr+)-n6rs(oo4_(3y3w504_%tk9vx8-s*x=w-7y4z#
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["*"]
 
 
 # Application definition
@@ -120,3 +120,5 @@ MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 LOGIN_REDIRECT_URL = "/bookings/"
 LOGOUT_REDIRECT_URL = "/"
+import os
+STATIC_ROOT = os.path.join(BASE_DIR, "staticfiles")
