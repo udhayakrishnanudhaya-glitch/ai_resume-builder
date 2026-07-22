@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hotel Room Booking System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <a href="/login/" class="btn btn-primary">Login</a>
+    <a href="/register/" class="btn btn-success">Register</a>
+    <a href="/logout/" class="btn btn-danger">Logout</a>
+</head>
+<body class="bg-light">
+<div class="container mt-5">
+    <form method="GET" class="mb-4">
+        <div class="input-group">
+            <input
+                type="text"
+                name="q"
+                class="form-control"
+                placeholder="Search room type (Example: Deluxe) "
+            >
+            <button class="btn btn-primary" type="submit">
+                Search
+            </button>
+        </div>
+    </form>
+    <h1 class="text-center text-primary mb-4">
+        Hotel Room Booking System
+    </h1>
+    <div class="row">
+        {% for room in rooms %}
+        <div class="col-md4 mb-4">
+            <div class="card shadow">
+                {% if room.photo %}
+                <img src="{{ room.photo.url}}"
+                     class="card-img-top img-fluid"
+                     style="height:220px; object-fit:cover;"
+                     alt="Room Image">
+                {% endif %}
+                <div class="card-body">
+                    <h4>Room{{ room.room_number }}</h4>
+                    <p><strong>Type:</strong>{{ room.room_type }}</p>
+                    <p><strong>Price:</strong> ₹{{ room.price }}</p>
+                    {% if room.is_available %}
+                        <span class="badge bg-success">Available</span>
+                    {% else %}
+                        <span class="badge bg-danger">Booked</span>
+                    {% endif %}
+                    <p> Rating: {{ room.rating }}/5</p>
+                    <p>
+                    {% if room.ac %}
+                    <i class="bi bi-snow"></i> AC
+                    {% endif %}
+                    {% if room.tv %}
+                    <i class="bi bi-tv"></i> TV
+                    {% endif %}
+                    {% if room.wifi %}
+                    <i class="bi bi-wifi"></i> Free WiFi
+                    {% endif %}
+                    </p>
+                    {% if room.is_available %}
+                    <span class="badge bg-success">Available</span>
+                    <br><br>
+                {% if room.is_available %}
+                    <a href="{% url 'book_room' room.id %}" class="btn btn-primary">
+                        Book Now
+                    </a>
+                {% else %}
+                    <button class="btn btn-secondary" disabled>
+                        Already Booked
+                    </button>
+                {% endif %}
+                <span class="badge bg-danger">Booked</span>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+</div>
+</body>
+</html>
+
+

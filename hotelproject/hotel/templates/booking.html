@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Room</title>
+    <link href="https://cdn.jsdeliver.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container mt-5">
+    <div class="card shadow p-4">
+        <div class="text-center text-primary mb-4">
+            Book Room {{ room.room_number }}
+        </h2>
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn" "btn-success w-100">
+                Confirm Booking
+            </button>
+        </form>
+        <hr>
+        <h5>Payment Option</h5>
+        <div class="form-check">
+            <input class="form-check-input" type="radio" name="payment" id="hotelpay" checked>
+            <label class="form-check-label" for="hotelpay">
+                Pay at Hotel
+            </label>
+        </div>
+        <p class="text-success mt-2">
+            You can pay at the hotel during check-in.
+        </p>
+    </div>
+</body>
+</html>
