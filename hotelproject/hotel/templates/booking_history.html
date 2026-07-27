@@ -15,23 +15,28 @@
             <th>Check In</th>
             <th>Check Out</th>
             <th>Action</th>
+            <th>Invoice</th>
         </tr>
         {% for booking in bookings %}
-    <td>
-        <a href="{% url 'cancel_booking' booking.id %}"
-           class="btn btn-danger btn-sm"
+        <tr>   
+            <td>{{ booking.customer_name }}</td>
+            <td>{{ booking.room.room_number }}</td>
+            <td>{{ booking.mobile }}</td>
+            <td>{{ booking.check_in }}</td>
+            <td>{{ booking.check_out }}</td>
+            <td>
+                <a href="{% url 'cancel_booking' booking.id %}" class="btn btn-danger btn-sm"
            onclick="return confirm('Are you sure you want to cancel this booking?')">
-            Cancel Booking
-        </a>
-    </td>
-        <tr>
-<td>{{ booking.customer_name }}</td>
-<td>{{ booking.room.room_number }}</td>
-       <td>{{ booking.mobile }}</td>
-       <td>{{ booking.check_in }}</td>
-       <td>{{ booking.check_out }}</td>
-        </tr>
-        {% endfor %}
+                    Cancel Booking
+            </a>
+        </td>
+        <td>
+            <a href="{% url 'download_invoice' booking.id %}" class="btn btn-success btn-sm">
+                Download PDF
+            </a>                
+        </td>
+    </tr>
+    {% endfor %}
     </table>
 </div>
 </body>

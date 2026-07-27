@@ -7,6 +7,31 @@ from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import render, redirect
 from django.contrib.auth.models import User
 from .models import Room, Booking
+from django.shortcuts import render, get_object_or_404
+from .models import Room
+from reportlab.pdfgen import canvas
+from django.http import HttpResponse
+from .models import Booking
+def download_invoice(request, booking_id):
+    booking = Booking.objects.get(id=booking_id)
+    response = HttpResponse(content_type='application0pdf')
+    response['Content-Dispostion'] = f'attachment; filename="Invoice_{booking.id}.pdf"'
+    p = canvas.Canvas(response)
+    p.setFont("Helvetica-Bold", 18)
+    p.drawString(180, 800, "HOTEL ROOM BOOKING")
+    p.setFont("Helvetica-Bold", 18)
+    p.drawString(50, 760, f"Invoice No : {booking.id}")
+    p.drawString(50, 735, f"Customer : {booking.customer_name}")
+    p.drawString(50, 710, f"Room : {booking.room.room_type}")
+    p.drawString(50, 685, f"Check In : {booking.check_in}")
+    p.drawString(50, 660, f"Check Out : {booking.check_out}")
+    p.drawString(50, 635, f"Total Amount : ₹{booking.room.price}")
+    p.drawString(50, 610, "Status : Confirmed")
+    p.save()
+    return response
+def room_detail(request, id):
+    room = get_object_or_404(Room, id=id)
+    return render(request, "room_detail.html", {"room": room})
 def dashboard(request):
     total_users = User.objects.count()
     total_rooms = Room.objects.count()
@@ -31,7 +56,7 @@ def register(request):
         form = UserCreationForm()
     return render(request, "register.html", {"form": form})
 def booking_history(request):
-    bookings = Booking.objects.filter(user=request.user)
+    bookings = Booking.objects.all()
     return render(request, "booking_history.html", {"bookings": bookings})
 def cancel_booking(request, id):
     booking = get_object_or_404(Booking, id=id)
