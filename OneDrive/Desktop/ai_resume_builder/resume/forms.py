@@ -8,9 +8,16 @@ class ResumeForm(forms.ModelForm):
             "full_name",
             "email",
             "phone",
+            "address",
+            "languages",
             "education",
             "skills",
             "experience",
+            "projects",
+            "certifications",
+            "github",
+            "linkedin",
             "template",
+            "declaration",
             
         ]

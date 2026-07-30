@@ -11,4 +11,6 @@ urlpatterns = [
     path("edit/<int:id>/", views.edit_resume, name="edit_resume"),
     path("delete/<int:id>/", views.delete_resume, name="delete_resume"),
     path("download/<int:id>/", views.download_pdf, name="download_pdf"),
+    path("generate-summary/<int:id>/", views.generate_ai_summary, name="generate_ai_summary",),
+    path("generate-objective/<int:id>/", views.generate_ai_objective, name="generate_ai_objective",),
 ]

@@ -10,6 +10,57 @@ from django.shortcuts import get_object_or_404
 from reportlab.pdfgen import canvas
 from django.http import HttpResponse
 @login_required
+def generate_ai_objective(request, id):
+    resume = Resume.objects.get(id=id, user=request.user)
+    resume.ai_objective =(
+        f"Seeking a challenging role where I can use my {resume.skills}"
+        f"skills and my {resume.education} background to contribute to the"
+        f"organization while continuosly improving my technical knowledge."
+    )
+    score = 0
+    if resume.education:
+        score += 20
+    if resume.skills:
+        score += 25
+    if resume.experience:
+        score += 20
+    if resume.ai_summary:
+        score += 15
+    if resume.ai_objective:
+        score += 10
+    if resume.photo:
+        score += 10
+    resume.resume_score = score
+    suggestions = []
+    if not resume.photo:
+        suggestions.append("Add a profile photo")
+    if not resume.projects:
+        suggestions.append("Add projects")
+    if not resume.certifications:
+        suggestions.append("Add certifications")
+    if not resume.github:
+        suggestions.append("Add GitHub profile")
+    if not resume.linkedin:
+        suggestions.append("Add LinkedIn profile")
+    if not resume.languages:
+        suggestions.append("Add languages known")
+    if suggestions:
+        resume.suggestions = "\n".join(suggestions)
+    else:
+        resume.suggestions = "✅ Excellent! No suggestions. Your resume looks complete"
+    resume.save()
+    return redirect("preview", id=resume.id)
+@login_required
+def generate_ai_summary(request, id):
+    resume = Resume.objects.get(id=id, user=request.user)
+    resume.ai_summary = (
+        f"Motivated {resume.education} graduate with skills in"
+        f"{resume.skills}. looking for opportunities to grow as a software developer."
+        f"Experience: {resume.experience}."
+    )
+    resume.save()
+    return redirect("preview", id=resume.id)
+@login_required
 def download_pdf(request, id):
     resume = Resume.objects.get(id=id, user=request.user)
     response = HttpResponse(content_type="application/pdf")
@@ -20,11 +71,17 @@ def download_pdf(request, id):
     p.setFont("Helvetica", 12)
     p.drawString(50, 760, f"Email: {resume.email}")
     p.drawString(50, 740, f"Phone: {resume.phone}")
+    p.setFont("Helvetica-Bold", 14)
     p.drawString(50, 700, "Education")
+    p.setFont("Helvetica", 12)
     p.drawString(50, 680, str(resume.education))
+    p.setFont("Helvetica-Bold", 14)
     p.drawString(50, 640, "Skills")
+    p.setFont("Helvetica-Bold", 12)
     p.drawString(50, 620, str(resume.skills))
+    p.setFont("Helvetica-Bold", 14)
     p.drawString(50, 580, "Experience")
+    p.setFont("Helvetica-Bold", 12)
     p.drawString(50, 560, str(resume.experience))
     p.showPage()
     p.save()
@@ -96,10 +153,15 @@ def create_resume(request):
         if form.is_valid():
             resume = form.save(commit=False)
             resume.user = request.user
-            resume.summary =(
+            resume.ai_summary =(
                 f"Motivated {resume.education} graduate with skills in "
                 f"{resume.skills}. Looking for opportunities to grow as a software developer. "
                 f"Experience: {resume.experience}."
+            )
+            resume.ai_objective =(
+                f"seeking a challenging role where I can use my {resume.skills}"
+                f"skills and my {resume.education} background to contribute to the"
+                f"organization while continuosly improving my technical knowledge."
             )
             resume.save()
             return redirect("dashboard")

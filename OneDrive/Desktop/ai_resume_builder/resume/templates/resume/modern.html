@@ -52,23 +52,129 @@
         {% endif %}
         <h1>{{ resume.full_name }}</h1>
         <p>
-            <i class="bi bi-envelope-fill"></i>
+            <i class="bi bi-envelope-fill"></i>✉️
             {{ resume.email }}
             &nbsp;&nbsp;&nbsp;
-            <i class="bi bi-telephone-fill"></i>
+            <i class="bi bi-telephone-fill"></i>📞
             {{ resume.phone }}
         </p>
     </div>
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h4>📍Address</h4>
+            <p style="white-space: pre-line;">
+                {{ resume.address }}
+            </p>
+        </div>
+    </div>
     <div class="section">
-        <h4><i class="bi bi-mortarboard-fill"></i>Education</h4>
+        <h4><i class="bi bi-mortarboard-fill"></i>🎓 Education</h4>
         <p>{{ resume.education }}</p>
         <hr>
-        <h4><i class="bi bi-tools"></i>Skills</h4>
+        <h4><i class="bi bi-tools"></i>🛠️ Skills</h4>
         <p>{{ resume.skills }}</p>
         <hr>
-        <h4><i class="bi bi-briefcase-fill"></i>Experience</h4>
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h4>🌍 Languages Known</h4>
+            <p style="white-space: pre-line;">
+                {{ resume.languages }}
+            </p>
+        </div>
+    </div>
+    <div class="text-center mt-3">
+        <a href="{% url 'generate_ai_summary' resume.id %}"class="btn btn-primary">
+            🤖Generate AI Summary
+        </a>
+    </div>
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h4>☑️ Career Objective</h4>
+            <p>{{ resume.ai_objective }}</p>
+            <div class="text-center mt-3">
+                <a href="{% url 'generate_ai_objective' resume.id %}" class="btn btn-warning">
+                    🎯 Generate AI Objective
+                </a>
+            </div>
+        </div>
+    </div>
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <h4>📊 Resume Score</h4>
+        <h2 class="text-success">{{ resume.resume_score }}/100</h2>
+        {% if resume.resume_score >= 90 %}
+            <p class="text-success">Excellent Resume ⭐</p>
+        {% elif resume.resume_score >= 70 %}
+            <p class="text-primary">Good Resume 👍</p>
+        {% else %}
+            <p class="text-danger">Needs Improvement 🔺</p>
+        {% endif %}
+    </div>
+</div>
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <h4>💡 AI Suggestions</h4>
+        <p style="white-space: pre-line;">
+            {{ resume.suggestions }}
+        </p>
+    </div>
+</div>
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h4>🤖 Professional Summary</h4>
+            <p>{{ resume.ai_summary }}</p>
+        </div>
+    </div>
+        <h4><i class="bi bi-briefcase-fill"></i>💼 Experience</h4>
         <p>{{ resume.experience }}</p>
     </div>
+</div>
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <h4>🚀 Projects</h4>
+        <p style="white-space: pre-line;">
+            {{ resume.projects }}
+        </p>
+    </div>
+</div>
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <h4>🏆 Certifications</h4>
+        <p style="white-space: pre-line;">
+            {{ resume.certifications }}
+        </p>
+    </div>
+</div>
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <h4>🌐 Professional Profiles</h4>
+        <p>
+            <strong>💻 GitHub:</strong><br>
+            <a href="{{ resume.github }}" target="_blank">
+                {{ resume.github }}
+            </a>
+        </p>
+        <hr>
+        <p>
+            <strong>🧷 LinkedIn:</strong><br>
+            <a href="{{ resume.linkedin }}" target="_blank">
+                {{ resume.linkedin }}
+            </a>
+        </p>
+    </div>
+</div>
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <h4>👍 Declaration</h4>
+        <p style="white-space: pre-line;">
+            {{ resume.declaration }}
+        </p>
+    </div>
+</div>
+<div class="text-center my-4">
+    <a href="{% url 'download_pdf' resume.id %}" class="btn btn-success">
+        download_pdf
+    </a>
 </div>
 </body>
 </html>

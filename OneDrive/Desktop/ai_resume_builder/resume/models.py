@@ -9,7 +9,17 @@ class Resume(models.Model):
     skills = models.TextField()
     experience = models.TextField()
     photo = models.ImageField(upload_to="photos/", blank=True, null=True)
-    summary = models.TextField(blank=True)
+    ai_summary = models.TextField(blank=True, null=True)
+    ai_objective = models.TextField(blank=True, null=True)
+    resume_score = models.IntegerField(default=0)
+    projects = models.TextField(blank=True, null=True)
+    certifications = models.TextField(blank=True, null=True)
+    github = models.URLField(blank=True, null=True)
+    linkedin = models.URLField(blank=True, null=True)
+    address = models.TextField(blank=True, null=True)
+    languages = models.TextField(blank=True, null=True)
+    suggestions = models.TextField(blank=True, null=True)
+    declaration = models.TextField(blank=True, null=True)
     template = models.CharField(
         max_length=20,
         choices=[
