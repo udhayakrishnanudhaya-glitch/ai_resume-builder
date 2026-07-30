@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Resume</title>
+</head>
+<body>
+<div class="container mt-5">
+    <h2>Edit Resume</h2>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">
+            Update Resume
+        </button>
+    </form>
+</div>
+</body>
+</html>

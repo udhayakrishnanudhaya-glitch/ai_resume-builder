@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume Preview</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootsrtap-icons.min.css">
+</head>
+<body>
+<div class="container mt-5">
+    <div class="card shadow-lg border-0">
+        <div class="card-header bg-primary text-white text-center p-4">
+            {% if resume.photo %}
+                <img src="{{ resume.photo.url }}"
+                     width="180"
+                     height="180"
+                     class="rounded-circle border border-3 border-white shadow mb-3">
+            {% endif %}
+            <h2>{{ resume.full_name }}</h2>
+        </div>
+        <div class="card-body p-4">
+            <p><i class="bi bi-envelope-fill text-primary"></i>
+            <strong>✉️ Email:</strong> {{ resume.email }}</p>
+            <p><i class="bi bi-telephone-fill text-success"></i>
+            <strong>📞 Phone:</strong> {{ resume.phone }}</p>  
+            <hr>
+            <h4><i class="bi bi-mortarboard-fill text-warning"></i>🎓 Education</h4>
+            <p>{{ resume.education }}</p>
+            <hr>
+            <h4><i class="bi bi-tools text-danger"></i>🛠️ Skills</h4>
+            <p>{{ resume.skills }}</p>
+            <hr>
+            <h4><i class="bi bi-briefcase-fill text-info"></i>💼 Experience</h4>
+            <p>{{ resume.experience }}</p>
+            <hr>
+            <a href="{% url 'download_pdf' resume.id %}" class="btn btn-success">
+                Download PDF
+            </a>
+            <a href="{% url 'resume_list' %}" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i>Back
+            </a>
+            <a href="{% url 'edit_resume' resume.id %}" class="btn btn-warning">
+                <i class="bi bi-pencil-square"></i>Edit
+            </a>
+        </div>
+    </div>
+</div>
+</body>
+</html>
+
+       

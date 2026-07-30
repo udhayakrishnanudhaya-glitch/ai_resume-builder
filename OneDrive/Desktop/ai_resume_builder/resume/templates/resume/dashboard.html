@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container mt-5">
+    <div class="text-center mb-5">
+        <h1>🤖AI Resume Builder</h1>
+        <h4>Welcome {{ request.user.username }} 👋</h4>
+    </div>
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <div class="card shadow text-center p-4">
+                <h3>📄</h3>
+                <h4>Create Resume</h4>
+                <a href="{% url 'create_resume' %}" class="btn btn-primary mt-3">
+                    Open
+                </a>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card shadow text-center p-4">
+                <h3>📄</h3>
+                <h4>My Resumes</h4>
+                <a href="{% url 'resume_list' %}" class="btn btn-success mt-3">
+                    Open
+                </a>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card shadow text-center p-4">
+                <h3>📈</h3>
+                <h4>Admin Panel</h4>
+                <a href="/admin/" class="btn btn-dark mt-3">
+                    Open
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
+
+                
