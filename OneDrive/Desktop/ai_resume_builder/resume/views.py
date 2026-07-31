@@ -143,7 +143,7 @@ def register(request):
         form = UserCreationForm()
     return render(request, "resume/register.html", {"form": form})
 def home(request):
-    return render(request, 'resume/home.html')
+    return render(request, "resume/home.html")
 from .forms import ResumeForm
 from django.shortcuts import render, redirect
 @login_required

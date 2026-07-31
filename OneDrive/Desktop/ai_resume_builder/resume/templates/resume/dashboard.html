@@ -3,43 +3,58 @@
 <head>
     <title>Dashboard</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+.card{
+    transition:0.3s;
+}
+.card:hover{
+    transform:translateY(-8px);
+}
+</style>
 </head>
-<body class="bg-light">
+<body style="background: linear-gradient(135deg, #f8fafc, #e0f2fe);">
 <div class="container mt-5">
     <div class="text-center mb-5">
-        <h1>🤖AI Resume Builder</h1>
-        <h4>Welcome {{ request.user.username }} 👋</h4>
+        <h1 class="fw-bold text-primary">🤖 AI Resume Builder</h1>
+        <h4 class="text-secondary">Welcome, {{ request.user.username }} 👋</h4>
+        <p class="text-muted">Manage your resumes in one place.</p>
+    </div>
+    <div class="alert alert-primary text-center rounded-4 shadow-sm mb-4">
+        <h5 class="mb-1">🚀 Ready to Build Your Career?</h5>
+        <p class="mb-0">
+            Create, edit and download your professional resume with AI.
+        </p>
     </div>
     <div class="row">
         <div class="col-md-4 mb-3">
-            <div class="card shadow text-center p-4">
-                <h3>📄</h3>
-                <h4>Create Resume</h4>
-                <a href="{% url 'create_resume' %}" class="btn btn-primary mt-3">
-                    Open
+            <div class="card shadow-lg border-0 rounded-4 text-center p-4 h-100">
+                <h4>📝 Create Resume</h4>
+                <a href="{% url 'create_resume' %}" class="btn btn-primary rounded-pill mt-3">
+                    🚀 Create
                 </a>
             </div>
         </div>
         <div class="col-md-4 mb-3">
             <div class="card shadow text-center p-4">
-                <h3>📄</h3>
-                <h4>My Resumes</h4>
-                <a href="{% url 'resume_list' %}" class="btn btn-success mt-3">
-                    Open
+                <h4>📄 My Resumes</h4>
+                <a href="{% url 'resume_list' %}" class="btn btn-success rounded-pill mt-3">
+                    📄 View
                 </a>
             </div>
         </div>
         <div class="col-md-4 mb-3">
             <div class="card shadow text-center p-4">
-                <h3>📈</h3>
-                <h4>Admin Panel</h4>
-                <a href="/admin/" class="btn btn-dark mt-3">
-                    Open
+                <h4>⚙️ Admin Panel</h4>
+                <a href="/admin/" class="btn btn-dark rounded-pill mt-3">
+                    ⚙️ Open
                 </a>
             </div>
         </div>
     </div>
 </div>
+<footer class="text-center mt-5 mb-3 text-muted">
+    ©️ 2026 AI Resume Builder | Built with Django & Bootstrap
+</footer>
 </body>
 </html>
 
