@@ -109,7 +109,7 @@ def edit_resume(request, id):
             
 @login_required
 def resume_list(request):
-    resumes = Resume.objects.all()
+    resumes = Resume.objects.filter(user=request.user)
     return render(request, "resume/resume_list.html", {"resumes": resumes})
 @login_required
 def preview_resume(request, id):
