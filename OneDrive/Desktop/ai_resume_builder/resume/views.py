@@ -132,6 +132,9 @@ def user_login(request):
     else:
         form = AuthenticationForm()
     return render(request, "resume/login.html", {"form": form})
+def logout_view(request):
+    logout(request)
+    return redirect("home")
 def register(request):
     if request.method =="POST":
         form = UserCreationForm(request.POST)
